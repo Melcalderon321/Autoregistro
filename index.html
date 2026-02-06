@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autoregistro</title>
+    <!-- Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Iconify (Solar Icons) -->
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.4);
+            --bg-gradient: radial-gradient(circle at top right, #eff6ff, #ffffff 60%, #f1f5f9);
+            --glass-bg: rgba(255, 255, 255, 0.35);
+            --glass-stroke: rgba(255, 255, 255, 0.6);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --radius-lg: 28px;
+            --radius-md: 18px;
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            padding: 24px;
+            padding-bottom: 130px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Glassmorphism & Micro-animations */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-stroke);
+            box-shadow: 0 10px 40px -10px rgba(31, 38, 135, 0.08);
+            transition: var(--transition);
+        }
+
+        .glass:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 45px -12px rgba(31, 38, 135, 0.12);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 36px;
+        }
+
+        .btn-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        .btn-circle:active {
+            transform: scale(0.92);
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Section Titles */
+        .section-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Selection Grid */
+        .selection-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .selection-card {
+            padding: 20px;
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .selection-card:active {
+            transform: scale(0.96);
+        }
+
+        .icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .selection-card span {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        /* Parameters List */
+        .param-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Single Parameter Card */
+        .param-card {
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            position: relative;
+            background: rgba(255, 255, 255, 0.45);
+            animation: appIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes appIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .param-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .param-type {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .edit-pencil {
+            color: var(--text-muted);
+            opacity: 0.6;
+            transition: var(--transition);
+        }
+
+        .param-card:hover .edit-pencil {
+            opacity: 1;
+            color: var(--primary);
+            transform: rotate(15deg);
+        }
+
+        .param-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .param-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .param-unit {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-left: 4px;
+        }
+
+        .param-footer {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(0, 0, 0, 0.03);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-end;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.75rem;
+            padding: 6px 10px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .action-btn:active {
+            transform: scale(0.94);
+        }
+
+        .action-btn.edit:active {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+        }
+
+        .action-btn.delete:active {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        /* Bottom Floating Bar */
+        .bottom-action {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 48px);
+            max-width: 440px;
+            z-index: 100;
+        }
+
+        .primary-btn {
+            width: 100%;
+            padding: 20px;
+            border-radius: 24px;
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            box-shadow: 0 12px 30px -8px var(--primary-glow);
+            transition: var(--transition);
+        }
+
+        .primary-btn:disabled {
+            background: #cbd5e1;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .primary-btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 5px 15px -5px var(--primary-glow);
+        }
+
+        /* Sheet / Bottom Drawer */
+        .sheet-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .sheet-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .sheet {
+            width: 100%;
+            max-width: 480px;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(32px);
+            border-radius: 36px 36px 0 0;
+            padding: 32px;
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .active .sheet {
+            transform: translateY(0);
+        }
+
+        .sheet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .close-sheet {
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .input-col {
+            flex: 1;
+        }
+
+        .input-col label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .glass-input {
+            width: 100%;
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            background: rgba(255, 255, 255, 0.6);
+            font-size: 1.4rem;
+            font-weight: 800;
+            transition: var(--transition);
+            color: var(--text-main);
+        }
+
+        .glass-input:focus {
+            outline: none;
+            background: white;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 5px var(--primary-glow);
+        }
+
+        /* Analysis Box */
+        .analysis-box {
+            margin-top: 30px;
+            padding: 28px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(37, 99, 235, 0.08));
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            display: none;
+            animation: zoomIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .analysis-box strong {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #1e40af;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+        }
+
+        .analysis-text {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #1e3a8a;
+            font-weight: 500;
+        }
+
+        #registros {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .empty-state {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-muted);
+            opacity: 0.7;
+            gap: 16px;
+            padding-bottom: 40px;
+        }
+
+        .empty-state iconify-icon {
+            font-size: 5rem;
+            color: var(--primary);
+            opacity: 0.3;
+        }
+
+        /* Suggestion Chips */
+        .chips-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+            margin-bottom: 24px;
+        }
+
+        .suggestion-chip {
+            padding: 10px 18px;
+            border-radius: 100px;
+            background: rgba(59, 130, 246, 0.08);
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .suggestion-chip:active {
+            transform: scale(0.92);
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Micro-interactions */
+        .spin {
+            animation: rotate 1.5s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Custom Autocomplete */
+        .autocomplete-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .autocomplete-results {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-stroke);
+            box-shadow: 0 15px 50px -15px rgba(0, 0, 0, 0.15);
+            max-height: 240px;
+            overflow-y: auto;
+            z-index: 2000;
+            display: none;
+            animation: sheetIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .autocomplete-item {
+            padding: 16px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            transition: var(--transition);
+        }
+
+        .autocomplete-item:last-child {
+            border-bottom: none;
+        }
+
+        .autocomplete-item:active {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+        }
+
+        @keyframes sheetIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Success Modal */
+        .success-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .success-modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .success-modal {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(32px);
+            border-radius: 28px;
+            padding: 32px;
+            position: relative;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.2);
+        }
+
+        .success-modal-overlay.active .success-modal {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .success-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10b981, #059669);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.4);
+        }
+
+        .success-modal h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-align: center;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .success-modal p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 16px;
+            border: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .modal-btn.primary {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.4);
+        }
+
+        .modal-btn.primary:active {
+            transform: scale(0.96);
+        }
+
+        .modal-btn.secondary {
+            background: transparent;
+            color: var(--text-muted);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 4px;
+            transition: var(--transition);
+        }
+
+        .close-modal:active {
+            transform: scale(0.9);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <button class="btn-circle glass" aria-label="Atrás">
+                <iconify-icon icon="solar:alt-arrow-left-bold"></iconify-icon>
+            </button>
+            <h1>Autoregistro</h1>
+            <div style="width: 48px"></div>
+        </header>
+
+        <main>
+            <section id="habituales">
+                <div class="section-label">
+                    <iconify-icon icon="solar:widget-add-bold" style="font-size: 1.1rem"></iconify-icon>
+                    Controles Habituales
+                </div>
+                <div class="selection-grid">
+                    <div class="selection-card glass"
+                        onclick="openSheet('Glucosa', 'mg/dL', 'solar:droplets-bold', '#fee2e2', '#ef4444')">
+                        <div class="icon-box" style="background: rgba(239, 68, 68, 0.12); color: #ef4444">
+                            <iconify-icon icon="solar:droplets-bold" width="24" height="24"></iconify-icon>
+                        </div>
+                        <span>Glucosa</span>
+                    </div>
+                    <div class="selection-card glass"
+                        onclick="openSheet('Peso', 'kg', 'solar:scale-bold', '#f0fdf4', '#10b981')">
+                        <div class="icon-box" style="background: rgba(16, 185, 129, 0.12); color: #10b981">
+                            <iconify-icon icon="solar:scale-bold" width="24" height="24"></iconify-icon>
+                        </div>
+                        <span>Peso</span>
+                    </div>
+                    <div class="selection-card glass"
+                        onclick="openSheet('Presión arterial', 'mmHg', 'solar:heart-pulse-bold', '#eff6ff', '#3b82f6')">
+                        <div class="icon-box" style="background: rgba(59, 130, 246, 0.12); color: #3b82f6">
+                            <iconify-icon icon="solar:heart-pulse-bold" width="24" height="24"></iconify-icon>
+                        </div>
+                        <span>Presión</span>
+                    </div>
+                    <div class="selection-card glass"
+                        onclick="openSheet('Otro', '', 'solar:add-square-bold', '#f1f5f9', '#64748b')">
+                        <div class="icon-box" style="background: rgba(100, 116, 139, 0.12); color: #64748b">
+                            <iconify-icon icon="solar:add-square-bold" width="24" height="24"></iconify-icon>
+                        </div>
+                        <span>Otro</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="registros">
+                <div class="section-label">
+                    <iconify-icon icon="solar:clipboard-list-bold" style="font-size: 1.1rem"></iconify-icon>
+                    Tus Registros de Hoy
+                </div>
+
+                <div id="param-list" class="param-list">
+                    <div class="empty-state">
+                        <iconify-icon icon="solar:medical-kit-bold"></iconify-icon>
+                        <p>No hay registros para hoy.<br>Toca un control para empezar.</p>
+                    </div>
+                </div>
+
+                <div id="analysis-container" class="analysis-box">
+                    <strong>
+                        <iconify-icon icon="solar:sparkles-bold" style="font-size: 1.2rem"></iconifyify-icon>
+                            Análisis Inteligente
+                    </strong>
+                    <p class="analysis-text" id="analysis-content"></p>
+                </div>
+            </section>
+        </main>
+
+        <div class="bottom-action">
+            <button class="primary-btn" id="analyze-btn" disabled onclick="handleAnalyze()">
+                <iconify-icon icon="solar:diskette-bold"></iconify-icon>
+                Guardar Parámetros
+            </button>
+        </div>
+    </div>
+
+    <!-- Universal Sheet -->
+    <div class="sheet-overlay" id="sheet-overlay">
+        <div class="sheet">
+            <div class="sheet-header">
+                <h2 id="sheet-title" style="font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em">Registrar</h2>
+                <button class="close-sheet" onclick="closeSheet()">
+                    <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
+                </button>
+            </div>
+
+            <div id="input-container">
+                <!-- Custom Name (Only for 'Otro') -->
+                <div class="input-row" id="custom-name-row" style="display: none">
+                    <div class="input-col">
+                        <label>NOMBRE DEL PARÁMETRO</label>
+                        <div class="autocomplete-container">
+                            <input type="text" id="custom-name-input" class="glass-input" placeholder="Ej: Hemoglobina"
+                                oninput="handleAutocomplete(this.value)" autocomplete="off">
+                            <div id="autocomplete-list" class="autocomplete-results"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Single Input -->
+                <div class="input-row" id="single-input-row">
+                    <div class="input-col">
+                        <label id="input-label">VALOR</label>
+                        <div style="position: relative">
+                            <input type="text" id="main-input" class="glass-input" placeholder="0" autofocus>
+                            <span id="unit-label"
+                                style="position: absolute; right: 24px; top: 50%; transform: translateY(-50%); font-weight: 800; color: var(--text-muted); opacity: 0.5"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suggestions (Only for 'Otro') -->
+                <div id="suggestions-row" style="display: none">
+                    <label
+                        style="display: block; font-weight: 700; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 4px;">Atajos
+                        Comunes</label>
+                    <div class="chips-container">
+                        <div class="suggestion-chip" onclick="applySuggestion('Hemoglobina')">Hemoglobina</div>
+                        <div class="suggestion-chip" onclick="applySuggestion('Examen de Orina')">Orina</div>
+                        <div class="suggestion-chip" onclick="applySuggestion('Glicemia')">Glicemia</div>
+                        <div class="suggestion-chip" onclick="applySuggestion('Plaquetas')">Plaquetas</div>
+                    </div>
+                </div>
+
+                <!-- Double Input (Blood Pressure) -->
+                <div class="input-row" id="bp-input-row" style="display: none">
+                    <div class="input-col">
+                        <label>SISTÓLICA</label>
+                        <div style="position: relative">
+                            <input type="number" id="sys-input" class="glass-input" placeholder="120">
+                        </div>
+                    </div>
+                    <div class="input-col">
+                        <label>DIASTÓLICA</label>
+                        <div style="position: relative">
+                            <input type="number" id="dia-input" class="glass-input" placeholder="80">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="primary-btn" onclick="saveRecord()" style="margin-top: 24px">
+                <iconify-icon icon="solar:check-circle-bold"></iconify-icon>
+                Guardar Registro
+            </button>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal-overlay" id="success-modal-overlay">
+        <div class="success-modal">
+            <button class="close-modal" onclick="closeSuccessModal()">
+                <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
+            </button>
+            <div class="success-icon">
+                <iconify-icon icon="solar:check-circle-bold" style="font-size: 2rem; color: white;"></iconify-icon>
+            </div>
+            <h3>Listo</h3>
+            <p>Tus parámetros ya están guardados.<br>Entrá a Mi Salud y dejá que <strong style="color: #3b82f6;">Happ
+                    IA</strong> los analice para ayudarte a
+                entender mejor tu salud.</p>
+            <div class="modal-actions">
+                <button class="modal-btn primary" onclick="goToMiSalud()">
+                    <iconify-icon icon="solar:health-bold" style="font-size: 1.2rem;"></iconify-icon>
+                    Ir a Mi Salud
+                </button>
+                <button class="modal-btn secondary" onclick="closeSuccessModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let records = [];
+        let curType = '';
+        let curUnit = '';
+        let curId = null;
+
+        function openSheet(type, unit, icon, bg, color, existId = null) {
+            curType = type;
+            curUnit = unit;
+            curId = existId;
+
+            document.getElementById('sheet-title').innerText = existId ? `Editar ${type}` : `Registrar ${type}`;
+
+            const isBP = type === 'Presión arterial';
+            const isOtro = type === 'Otro';
+
+            document.getElementById('custom-name-row').style.display = isOtro ? 'flex' : 'none';
+            document.getElementById('suggestions-row').style.display = isOtro ? 'block' : 'none';
+            document.getElementById('single-input-row').style.display = isBP ? 'none' : 'flex';
+            document.getElementById('bp-input-row').style.display = isBP ? 'flex' : 'none';
+
+            const mainIn = document.getElementById('main-input');
+            mainIn.type = isBP ? 'number' : 'text'; // Allow text for 'Otro'
+
+            if (isBP) {
+                const sysIn = document.getElementById('sys-input');
+                const diaIn = document.getElementById('dia-input');
+                if (existId) {
+                    const r = records.find(x => x.id === existId);
+                    const parts = r.value.split('/');
+                    sysIn.value = parts[0].trim();
+                    diaIn.value = parts[1].trim();
+                } else {
+                    sysIn.value = '';
+                    diaIn.value = '';
+                }
+                setTimeout(() => sysIn.focus(), 100);
+            } else {
+                const mainIn = document.getElementById('main-input');
+                const customIn = document.getElementById('custom-name-input');
+
+                document.getElementById('unit-label').innerText = unit;
+                document.getElementById('input-label').innerText = isOtro ? 'VALOR (Ej: 14 g/dL)' : `TU ${type.toUpperCase()}`;
+
+                if (existId) {
+                    const r = records.find(x => x.id === existId);
+                    mainIn.value = r.value;
+                    if (isOtro) customIn.value = r.type;
+                } else {
+                    mainIn.value = '';
+                    if (isOtro) customIn.value = '';
+                }
+
+                setTimeout(() => isOtro ? customIn.focus() : mainIn.focus(), 100);
+            }
+
+            document.getElementById('sheet-overlay').classList.add('active');
+        }
+
+        function applySuggestion(name) {
+            const customIn = document.getElementById('custom-name-input');
+            customIn.value = name;
+            document.getElementById('autocomplete-list').style.display = 'none';
+            document.getElementById('main-input').focus();
+        }
+
+        const medicalGlossary = [
+            "Hemoglobina", "Plaquetas", "Hematocrito", "Glóbulos Blancos",
+            "Examen de Orina", "Creatinina", "Urea", "Ácido Úrico",
+            "Colesterol Total", "Triglicéridos", "Glicemia",
+            "Hemoglobina Glicosilada (HbA1c)", "TSH (Tiroides)",
+            "Vitamina D", "Perfil Lipídico", "Perfil Hepático", "Electrolitos",
+            "Sodio", "Potasio", "Calcio", "Fósforo", "Hierro", "Ferritina",
+            "Proteína C Reactiva", "Insulina", "Prolactina"
+        ];
+
+        function handleAutocomplete(val) {
+            const list = document.getElementById('autocomplete-list');
+            if (!val || val.length < 1) {
+                list.style.display = 'none';
+                return;
+            }
+
+            const matches = medicalGlossary.filter(item =>
+                item.toLowerCase().includes(val.toLowerCase())
+            );
+
+            if (matches.length > 0) {
+                list.innerHTML = matches.map(m => `
+                    <div class="autocomplete-item" onclick="applySuggestion('${m}')">${m}</div>
+                `).join('');
+                list.style.display = 'block';
+            } else {
+                list.style.display = 'none';
+            }
+        }
+
+        function closeSheet() {
+            document.getElementById('sheet-overlay').classList.remove('active');
+            document.getElementById('autocomplete-list').style.display = 'none';
+        }
+
+        function saveRecord() {
+            let val = '';
+            let finalType = curType;
+            const isBP = curType === 'Presión arterial';
+            const isOtro = curType === 'Otro';
+
+            if (isOtro) {
+                const customName = document.getElementById('custom-name-input').value;
+                if (!customName) return;
+                finalType = customName;
+            }
+
+            if (isBP) {
+                const s = document.getElementById('sys-input').value;
+                const d = document.getElementById('dia-input').value;
+                if (!s || !d) return;
+                val = `${s} / ${d}`;
+            } else {
+                val = document.getElementById('main-input').value;
+                if (!val) return;
+            }
+
+            if (curId) {
+                const idx = records.findIndex(r => r.id === curId);
+                records[idx].type = finalType;
+                records[idx].value = val;
+                records[idx].time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            } else {
+                records.push({
+                    id: Date.now(),
+                    type: finalType,
+                    unit: curUnit,
+                    value: val,
+                    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                });
+            }
+
+            closeSheet();
+            renderRecords();
+        }
+
+        function deleteRecord(id, e) {
+            e.stopPropagation();
+            records = records.filter(r => r.id !== id);
+            renderRecords();
+        }
+
+        function renderRecords() {
+            const list = document.getElementById('param-list');
+            const btn = document.getElementById('analyze-btn');
+            document.getElementById('analysis-container').style.display = 'none';
+
+            const iconMap = {
+                'Glucosa': 'solar:droplets-bold',
+                'Peso': 'solar:scale-bold',
+                'Presión arterial': 'solar:heart-pulse-bold'
+            };
+
+            if (records.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <iconify-icon icon="solar:medical-kit-bold"></iconify-icon>
+                        <div>
+                            <p style="font-weight: 700; font-size: 1.1rem; color: var(--text-main); margin-bottom: 4px;">No hay registros</p>
+                            <p>Toca un control para empezar hoy.</p>
+                        </div>
+                    </div>
+                `;
+                btn.disabled = true;
+                btn.innerHTML = `<iconify-icon icon="solar:bolt-bold"></iconify-icon> Analizar Parámetros`;
+            } else {
+                list.innerHTML = records.map(r => `
+                    <div class="param-card glass">
+                        <div class="param-header">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <iconify-icon icon="${iconMap[r.type] || 'solar:notes-bold'}" width="24" height="24" style="font-size: 1.25rem; color: var(--primary); display: block;"></iconify-icon>
+                                <span class="param-type">${r.type}</span>
+                            </div>
+                        </div>
+                        <div class="param-main">
+                            <div class="param-value">
+                                ${r.value} <span class="param-unit">${r.unit}</span>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="action-btn edit" onclick="openSheet('${r.type}', '${r.unit}', null, null, null, ${r.id}); event.stopPropagation();">
+                                    <iconify-icon icon="solar:pen-bold" style="font-size: 1rem; color: #3b82f6;"></iconify-icon>
+                                    Editar
+                                </button>
+                                <button class="action-btn delete" onclick="deleteRecord(${r.id}, event)">
+                                    <iconify-icon icon="solar:trash-bin-2-bold" style="font-size: 1rem; color: #ef4444;"></iconify-icon>
+                                    Eliminar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                btn.disabled = false;
+                btn.innerHTML = `<iconify-icon icon="solar:diskette-bold"></iconify-icon> Guardar ${records.length} Parámetros`;
+            }
+        }
+
+        function handleAnalyze() {
+            const btn = document.getElementById('analyze-btn');
+
+            btn.innerHTML = `<iconify-icon icon="solar:refresh-bold" class="spin"></iconify-icon> Guardando...`;
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = `<iconify-icon icon="solar:diskette-bold"></iconify-icon> Guardar ${records.length} Parámetros`;
+                btn.disabled = false;
+                showSuccessModal();
+            }, 1200);
+        }
+
+        function showSuccessModal() {
+            const modal = document.getElementById('success-modal-overlay');
+            modal.classList.add('active');
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById('success-modal-overlay');
+            modal.classList.remove('active');
+        }
+
+        function goToMiSalud() {
+            // Navigate to Mi Salud page
+            alert('Navegando a Mi Salud...');
+            closeSuccessModal();
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,26 @@
+# Prompt del Flujo: Autoregistro de Salud (Universal & Guardado)
+
+Este prompt define la lógica, estética y comportamiento de un flujo de salud premium denominado "Autoregistro", ahora con capacidades de entrada universal.
+
+## 1. Identidad y Estética
+- **Nombre**: "Autoregistro".
+- **Estética**: Glassmorphism (cristal esmerilado).
+- **Fondos**: Gradientes radiales suaves (Azul/Blanco).
+- **Componentes**: Tarjetas con `backdrop-filter: blur(14px)`, bordes blancos semi-transparentes y sombras suaves.
+- **Iconografía**: Uso exclusivo de **Solar Icons** (Bold). Glucosa usa `solar:droplets-bold`.
+
+## 2. Flujo de Usuario (UX)
+- **Inicio Limpio**: El app no muestra datos precargados. Se ofrecen "Controles Habituales" en un grid dinámico.
+- **Parámetros Habituales**: Glucosa, Peso y Presión Arterial.
+- **Parámetro Universal ("Otro")**: Permite al usuario ingresar cualquier tipo de dato (ej: Orina, Hemoglobina). 
+  - **Autocomplete Inteligente**: El campo de nombre incluye un listado sugerido (datalist) con exámenes comunes (Sangre, Orina, Hormonas, Bioquímica) que se activa al escribir.
+  - **Atajos (Chips)**: Ofrece accesos rápidos para los exámenes más frecuentes.
+  - **Entrada Libre**: Solicita el nombre del parámetro y luego su valor (soporta texto y números).
+- **Acción Principal**: Un botón prominente de "Guardar Parámetros" (Solar: diskette) que sustituye al anterior de análisis.
+
+## 3. Micro-interacciones y Animaciones
+- **Feedback de Guardado**: Al presionar "Guardar Parámetros", el botón muestra un estado de carga (`refresh-bold` con spin) y luego una confirmación visual.
+- **Edición e Iconografía**: Las tarjetas de registro muestran iconos específicos para los habituales y un icono de nota (`notes-bold`) para los personalizados. Todas incluyen el lápiz de edición.
+
+## 4. Mobile-First
+- Interfaz optimizada para anchos menores a 480px, con botones grandes (mínimo 48px) y tipografías legibles (Inter).
